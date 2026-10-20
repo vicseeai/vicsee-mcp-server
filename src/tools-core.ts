@@ -138,7 +138,6 @@ export function registerCoreTools(
         resolution: z.string().optional().describe('As for vicsee_generate. Send it explicitly; the default on most video models is NOT the cheapest tier.'),
         output_format: z.string().optional().describe('As for vicsee_generate'),
         audio: z.boolean().optional().describe('As for vicsee_generate'),
-        nsfw_checker: z.boolean().optional().describe('As for vicsee_generate'),
         extra: z.record(z.unknown()).optional().describe('Any additional model-specific params, as for vicsee_generate'),
       },
       annotations: { readOnlyHint: true, openWorldHint: true },
@@ -183,12 +182,6 @@ export function registerCoreTools(
         resolution: z.string().optional().describe('Model-specific — call vicsee_list_models and use a value from that model\'s options.resolution. The families do NOT share an enum: minimax-h3-* accept ONLY "768P" or "2K" (no 720p, 1080p or 4K); seedance-* use lowercase "480p"/"720p"/"1080p"; image models use "1K"/"2K"/"4K". Omitting it takes that model\'s default, which on most video models is NOT the cheapest tier — send it explicitly.'),
         output_format: z.string().optional().describe('Image output format, e.g. "png" or "jpeg"'),
         audio: z.boolean().optional().describe('Enable native audio (supported video models). Not applicable to MiniMax H3, which always generates audio and has no toggle — the field is ignored there.'),
-        nsfw_checker: z
-          .boolean()
-          .optional()
-          .describe(
-            'Seedance 2 only. Set false to relax the provider content/audio sensitivity filter (helps when benign dialogue/SFX is wrongly flagged). Honored ONLY for approved partner accounts; ignored otherwise. Model-level safety always applies.'
-          ),
         extra: z
           .record(z.unknown())
           .optional()
